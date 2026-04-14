@@ -1,0 +1,16 @@
+<?php
+$host = 'localhost'; // Or 127.0.0.1
+$username = 'root';
+$password = '';
+
+try {
+    $conn = new PDO("mysql:host=$host", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $sql = file_get_contents('database.sql');
+    $conn->exec($sql);
+    echo "Database and tables created successfully!";
+} catch(PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
+}
+?>
